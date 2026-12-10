@@ -90,6 +90,11 @@ for i in {0..3}; do
 	log_must zpool create $POOLNAME ${DEV_DIR_PREFIX}$i/${DEVICE_FILE}$i
 	log_must zpool export $POOLNAME
 done
+
+# One pool must import, and the other must make import -a return failure.
+log_mustnot zpool import -a -N -d "${DEV_DIR_PREFIX}0" -d "${DEV_DIR_PREFIX}1"
+log_must zpool export $POOLNAME
+
 log_must zinject -P import -s 10 $POOLNAME
 
 #
